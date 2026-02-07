@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12 Biology MCQ Practice Quiz</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #e6ffe9, #ccf6dd);
+      color: #064e3b;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 0.75rem;
+      box-shadow: 0 15px 35px rgba(15, 118, 110, 0.18);
+      padding: 1.75rem;
+      border: 1px solid #a7f3d0;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      text-align: center;
+      color: #065f46;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #047857;
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+    .intro {
+      background: linear-gradient(120deg, #ecfdf5, #d1fae5);
+      border-left: 4px solid #059669;
+      padding: 1rem 1.25rem;
+      border-radius: 0.75rem;
+      margin-bottom: 1.75rem;
+      color: #065f46;
+    }
+    .question {
+      border-radius: 0.75rem;
+      border: 1px solid #bbf7d0;
+      padding: 1rem 1.25rem 0.9rem;
+      margin-bottom: 1rem;
+      background: #f0fdf4;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.16);
+    }
+    .question h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      color: #065f46;
+    }
+    .question-number {
+      font-weight: 800;
+      margin-right: 0.35rem;
+      color: #047857;
+    }
+    .options {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.25rem 0 0.25rem;
+    }
+    .options li {
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.15rem 0.3rem;
+      border-radius: 0.5rem;
+      transition: background 0.15s ease;
+    }
+    .options li:hover {
+      background: #dcfce7;
+    }
+    .options input[type="radio"] {
+      accent-color: #047857;
+      width: 1rem;
+      height: 1rem;
+    }
+    .answer {
+      margin-top: 0.4rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0.5rem;
+      background: #ecfdf5;
+      border: 1px dashed #6ee7b7;
+      color: #065f46;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .answer.visible {
+      display: block;
+    }
+    .feedback {
+      margin-top: 0.4rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .feedback.correct {
+      display: block;
+      background: #dcfce7;
+      border: 1px solid #22c55e;
+      color: #166534;
+    }
+    .feedback.incorrect {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: linear-gradient(120deg, #16a34a, #22c55e);
+      color: white;
+      box-shadow: 0 10px 20px rgba(22, 163, 74, 0.35);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(22, 163, 74, 0.38);
+      background: linear-gradient(120deg, #15803d, #16a34a);
+    }
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 16px rgba(22, 163, 74, 0.32);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      box-shadow: none;
+    }
+    .btn-secondary:hover {
+      background: #d1fae5;
+      box-shadow: none;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      justify-content: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #ecfdf5;
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+      color: #047857;
+      border: 1px solid #bbf7d0;
+      margin-top: 0.5rem;
+    }
+    .badge span {
+      display: inline-flex;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+    @media (max-width: 640px) {
+      .card {
+        padding: 1.1rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Class 12 Biology MCQ Practice Quiz</h1>
+      <p class="subtitle">Reproduction · Genetics · Evolution · Human Physiology · Biotechnology · Ecology</p>
+
+      <div class="intro">
+        <p>
+          Welcome to this interactive quiz! Test your knowledge on key topics from Class 12 Biology. Select the best
+          answer for each question. Answers are hidden initially—click "Show Answers" to reveal them. Happy learning!
+        </p>
+      </div>
+
+      <div class="controls">
+        <button id="toggleAnswers" class="btn">Show Answers</button>
+        <button id="resetQuiz" class="btn btn-secondary">Clear All Selections</button>
+      </div>
+
+      <div class="badge"><span></span> 50 multiple-choice questions for thorough revision</div>
+
+      <div id="questions">
+        <!-- Questions start -->
+
+        <div class="question">
+          <h3><span class="question-number">1.</span>Which of the following most accurately defines sexual reproduction?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q1"> (a) Formation of new individuals from a single parent without gamete fusion</li>
+            <li><input type="radio" name="q1"> (b) Production of identical offspring through mitosis only</li>
+            <li><input type="radio" name="q1"> (c) Fusion of male and female gametes to form a genetically unique zygote</li>
+            <li><input type="radio" name="q1"> (d) Development of a new individual from vegetative propagules only</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Fusion of male and female gametes to form a genetically unique zygote</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">2.</span>In angiosperms, double fertilisation refers to:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q2"> (a) Fusion of two male gametes with a single egg cell</li>
+            <li><input type="radio" name="q2"> (b) One male gamete fuses with egg and the other fuses with polar nuclei</li>
+            <li><input type="radio" name="q2"> (c) Two sperm cells fertilising two different ovules</li>
+            <li><input type="radio" name="q2"> (d) Fertilisation occurring twice in the same ovule at different times</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) One male gamete fuses with egg and the other fuses with polar nuclei</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">3.</span>Which hormone surge in females directly triggers ovulation?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q3"> (a) FSH</li>
+            <li><input type="radio" name="q3"> (b) LH</li>
+            <li><input type="radio" name="q3"> (c) Progesterone</li>
+            <li><input type="radio" name="q3"> (d) Prolactin</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) LH</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">4.</span>In human males, the functional product of one primary spermatocyte undergoing meiosis is:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q4"> (a) One sperm and three polar bodies</li>
+            <li><input type="radio" name="q4"> (b) Two sperms and two polar bodies</li>
+            <li><input type="radio" name="q4"> (c) Four functional sperms</li>
+            <li><input type="radio" name="q4"> (d) Two functional sperms and two degenerate cells</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Four functional sperms</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">5.</span>Which contraceptive method primarily prevents implantation of the embryo?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q5"> (a) Condom</li>
+            <li><input type="radio" name="q5"> (b) Copper-T (IUD)</li>
+            <li><input type="radio" name="q5"> (c) Vasectomy</li>
+            <li><input type="radio" name="q5"> (d) Oral barrier creams</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Copper-T (IUD)</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">6.</span>Which Mendelian principle is demonstrated when two alleles of a gene separate during gamete formation?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q6"> (a) Law of dominance</li>
+            <li><input type="radio" name="q6"> (b) Law of segregation</li>
+            <li><input type="radio" name="q6"> (c) Law of independent assortment</li>
+            <li><input type="radio" name="q6"> (d) Law of linkage</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Law of segregation</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">7.</span>A dihybrid cross between two heterozygotes typically shows a phenotypic ratio of 9:3:3:1 when:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q7"> (a) Genes are linked on the same chromosome</li>
+            <li><input type="radio" name="q7"> (b) Genes assort independently and show complete dominance</li>
+            <li><input type="radio" name="q7"> (c) There is incomplete dominance in both traits</li>
+            <li><input type="radio" name="q7"> (d) Epistasis modifies the phenotypes</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Genes assort independently and show complete dominance</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">8.</span>In humans, colour blindness is more common in males because the gene is:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q8"> (a) Located on the Y chromosome and recessive</li>
+            <li><input type="radio" name="q8"> (b) Autosomal dominant</li>
+            <li><input type="radio" name="q8"> (c) X-linked recessive</li>
+            <li><input type="radio" name="q8"> (d) X-linked dominant</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) X-linked recessive</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">9.</span>Which type of mutation results from a single base substitution that changes one amino acid in a polypeptide?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q9"> (a) Frameshift mutation</li>
+            <li><input type="radio" name="q9"> (b) Nonsense mutation</li>
+            <li><input type="radio" name="q9"> (c) Missense mutation</li>
+            <li><input type="radio" name="q9"> (d) Silent mutation</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Missense mutation</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">10.</span>Which component of a DNA nucleotide differs between A, T, G and C?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q10"> (a) Pentose sugar</li>
+            <li><input type="radio" name="q10"> (b) Phosphate group</li>
+            <li><input type="radio" name="q10"> (c) Nitrogenous base</li>
+            <li><input type="radio" name="q10"> (d) Hydrogen bond</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Nitrogenous base</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">11.</span>Which enzyme is primarily responsible for adding nucleotides during DNA replication in prokaryotes?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q11"> (a) DNA polymerase I</li>
+            <li><input type="radio" name="q11"> (b) DNA polymerase III</li>
+            <li><input type="radio" name="q11"> (c) Primase</li>
+            <li><input type="radio" name="q11"> (d) DNA ligase</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) DNA polymerase III</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">12.</span>Transcription in eukaryotic cells occurs in the:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q12"> (a) Cytoplasm</li>
+            <li><input type="radio" name="q12"> (b) Nucleus</li>
+            <li><input type="radio" name="q12"> (c) Mitochondrial matrix only</li>
+            <li><input type="radio" name="q12"> (d) Rough endoplasmic reticulum</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Nucleus</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">13.</span>Which of the following provides evidence for evolution by natural selection?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q13"> (a) Identical DNA sequences in all organisms</li>
+            <li><input type="radio" name="q13"> (b) Fossil records showing gradual change in lineages</li>
+            <li><input type="radio" name="q13"> (c) Complete absence of variation within populations</li>
+            <li><input type="radio" name="q13"> (d) Inheritance of acquired characteristics in a single generation</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Fossil records showing gradual change in lineages</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">14.</span>According to Darwin, the driving force for evolution is:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q14"> (a) Sudden creation of new species</li>
+            <li><input type="radio" name="q14"> (b) Mutations alone</li>
+            <li><input type="radio" name="q14"> (c) Natural selection acting on heritable variations</li>
+            <li><input type="radio" name="q14"> (d) Use and disuse of organs</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Natural selection acting on heritable variations</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">15.</span>In humans, which structure prevents food from entering the trachea during swallowing?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q15"> (a) Pharynx</li>
+            <li><input type="radio" name="q15"> (b) Epiglottis</li>
+            <li><input type="radio" name="q15"> (c) Glottis</li>
+            <li><input type="radio" name="q15"> (d) Larynx</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Epiglottis</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">16.</span>Most carbon dioxide in human blood is transported in the form of:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q16"> (a) Dissolved CO₂ in plasma</li>
+            <li><input type="radio" name="q16"> (b) Carbaminohaemoglobin</li>
+            <li><input type="radio" name="q16"> (c) Bicarbonate ions in plasma</li>
+            <li><input type="radio" name="q16"> (d) As carbonic acid in RBCs</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Bicarbonate ions in plasma</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">17.</span>The functional unit of the kidney responsible for filtration is the:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q17"> (a) Nephron</li>
+            <li><input type="radio" name="q17"> (b) Neuron</li>
+            <li><input type="radio" name="q17"> (c) Glomerulus only</li>
+            <li><input type="radio" name="q17"> (d) Loop of Henle only</li>
+          </ul>
+          <div class="answer" data-correct="a">Correct answer: (a) Nephron</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">18.</span>Which part of the nephron is primarily responsible for the formation of a hyperosmotic medullary interstitium?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q18"> (a) Proximal convoluted tubule</li>
+            <li><input type="radio" name="q18"> (b) Descending limb of loop of Henle</li>
+            <li><input type="radio" name="q18"> (c) Ascending limb of loop of Henle</li>
+            <li><input type="radio" name="q18"> (d) Bowman’s capsule</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Ascending limb of loop of Henle</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">19.</span>Which neurotransmitter is primarily released at neuromuscular junctions in humans?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q19"> (a) Dopamine</li>
+            <li><input type="radio" name="q19"> (b) Serotonin</li>
+            <li><input type="radio" name="q19"> (c) Acetylcholine</li>
+            <li><input type="radio" name="q19"> (d) Adrenaline</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Acetylcholine</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">20.</span>Which endocrine gland is often called the "master gland" due to its regulatory role over other glands?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q20"> (a) Thyroid gland</li>
+            <li><input type="radio" name="q20"> (b) Adrenal gland</li>
+            <li><input type="radio" name="q20"> (c) Pituitary gland</li>
+            <li><input type="radio" name="q20"> (d) Pancreas</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Pituitary gland</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">21.</span>Insulin lowers blood glucose levels by:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q21"> (a) Stimulating glycogen breakdown in the liver</li>
+            <li><input type="radio" name="q21"> (b) Increasing cellular uptake of glucose and promoting glycogen synthesis</li>
+            <li><input type="radio" name="q21"> (c) Inhibiting glucose entry into cells</li>
+            <li><input type="radio" name="q21"> (d) Stimulating gluconeogenesis</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Increasing cellular uptake of glucose and promoting glycogen synthesis</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">22.</span>Which pair is correctly matched regarding immune response?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q22"> (a) B-lymphocytes – cell-mediated immunity</li>
+            <li><input type="radio" name="q22"> (b) T-lymphocytes – antibody production</li>
+            <li><input type="radio" name="q22"> (c) Plasma cells – secrete antibodies</li>
+            <li><input type="radio" name="q22"> (d) Memory B-cells – immediate phagocytosis</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Plasma cells – secrete antibodies</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">23.</span>In biotechnology, a plasmid is best described as:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q23"> (a) A viral chromosome</li>
+            <li><input type="radio" name="q23"> (b) A small circular DNA in bacteria used as a cloning vector</li>
+            <li><input type="radio" name="q23"> (c) A linear DNA molecule in eukaryotic nuclei</li>
+            <li><input type="radio" name="q23"> (d) A protein that cuts DNA</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) A small circular DNA in bacteria used as a cloning vector</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">24.</span>Restriction endonucleases are useful in genetic engineering because they:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q24"> (a) Join DNA fragments together</li>
+            <li><input type="radio" name="q24"> (b) Cut DNA at specific recognition sequences</li>
+            <li><input type="radio" name="q24"> (c) Replicate DNA in host cells</li>
+            <li><input type="radio" name="q24"> (d) Convert mRNA to cDNA</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Cut DNA at specific recognition sequences</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">25.</span>Which step in PCR (Polymerase Chain Reaction) involves synthesis of new DNA strands by Taq polymerase?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q25"> (a) Denaturation</li>
+            <li><input type="radio" name="q25"> (b) Annealing</li>
+            <li><input type="radio" name="q25"> (c) Extension/elongation</li>
+            <li><input type="radio" name="q25"> (d) Ligation</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Extension/elongation</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">26.</span>Bt cotton is genetically modified to be resistant to:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q26"> (a) Viral infections</li>
+            <li><input type="radio" name="q26"> (b) Herbicide damage</li>
+            <li><input type="radio" name="q26"> (c) Insect pests, especially bollworms</li>
+            <li><input type="radio" name="q26"> (d) Fungal pathogens</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Insect pests, especially bollworms</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">27.</span>Which of the following is an example of ex-situ conservation of biodiversity?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q27"> (a) Biosphere reserves</li>
+            <li><input type="radio" name="q27"> (b) National parks</li>
+            <li><input type="radio" name="q27"> (c) Wildlife sanctuaries</li>
+            <li><input type="radio" name="q27"> (d) Seed banks</li>
+          </ul>
+          <div class="answer" data-correct="d">Correct answer: (d) Seed banks</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">28.</span>Which level of biodiversity refers to variation in the number and abundance of species in a given area?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q28"> (a) Genetic diversity</li>
+            <li><input type="radio" name="q28"> (b) Species diversity</li>
+            <li><input type="radio" name="q28"> (c) Ecosystem diversity</li>
+            <li><input type="radio" name="q28"> (d) Habitat diversity</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Species diversity</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">29.</span>Which of the following best describes a food chain?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q29"> (a) A network of interconnected food webs</li>
+            <li><input type="radio" name="q29"> (b) A sequence of organisms showing one-way flow of energy through trophic levels</li>
+            <li><input type="radio" name="q29"> (c) All organisms living in an ecosystem</li>
+            <li><input type="radio" name="q29"> (d) Transfer of nutrients between abiotic factors</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) A sequence of organisms showing one-way flow of energy through trophic levels</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">30.</span>In an ecosystem, the primary producers are typically:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q30"> (a) Herbivores</li>
+            <li><input type="radio" name="q30"> (b) Carnivores</li>
+            <li><input type="radio" name="q30"> (c) Green plants and photosynthetic organisms</li>
+            <li><input type="radio" name="q30"> (d) Decomposers</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Green plants and photosynthetic organisms</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">31.</span>Biomagnification refers to:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q31"> (a) Increase in biomass at higher trophic levels</li>
+            <li><input type="radio" name="q31"> (b) Concentration of non-biodegradable toxins at successive trophic levels</li>
+            <li><input type="radio" name="q31"> (c) Magnification of population size</li>
+            <li><input type="radio" name="q31"> (d) Increase in the number of species in a food web</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Concentration of non-biodegradable toxins at successive trophic levels</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">32.</span>Which gas is the major contributor to enhanced greenhouse effect and global warming?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q32"> (a) Oxygen</li>
+            <li><input type="radio" name="q32"> (b) Nitrogen</li>
+            <li><input type="radio" name="q32"> (c) Carbon dioxide</li>
+            <li><input type="radio" name="q32"> (d) Helium</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Carbon dioxide</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">33.</span>Eutrophication of water bodies is primarily caused by:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q33"> (a) Oil spills</li>
+            <li><input type="radio" name="q33"> (b) Excess nutrients such as nitrates and phosphates</li>
+            <li><input type="radio" name="q33"> (c) Thermal pollution</li>
+            <li><input type="radio" name="q33"> (d) Acid rain</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Excess nutrients such as nitrates and phosphates</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">34.</span>Which of the following is a chronic respiratory disease strongly associated with long-term tobacco smoking?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q34"> (a) Tuberculosis</li>
+            <li><input type="radio" name="q34"> (b) Emphysema</li>
+            <li><input type="radio" name="q34"> (c) Pneumonia</li>
+            <li><input type="radio" name="q34"> (d) Malaria</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Emphysema</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">35.</span>Which of the following is NOT a characteristic feature of cancer cells?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q35"> (a) Uncontrolled cell division</li>
+            <li><input type="radio" name="q35"> (b) Ability to metastasize</li>
+            <li><input type="radio" name="q35"> (c) Normal rate of apoptosis</li>
+            <li><input type="radio" name="q35"> (d) Loss of contact inhibition</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Normal rate of apoptosis</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">36.</span>Which pathogen type causes AIDS in humans?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q36"> (a) Bacterium</li>
+            <li><input type="radio" name="q36"> (b) Virus</li>
+            <li><input type="radio" name="q36"> (c) Protozoan</li>
+            <li><input type="radio" name="q36"> (d) Fungus</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Virus</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">37.</span>The competitive exclusion principle states that:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q37"> (a) Two species with identical niches cannot coexist indefinitely</li>
+            <li><input type="radio" name="q37"> (b) Competition always leads to extinction</li>
+            <li><input type="radio" name="q37"> (c) Predators always exclude prey</li>
+            <li><input type="radio" name="q37"> (d) Species can share limited resources without competition</li>
+          </ul>
+          <div class="answer" data-correct="a">Correct answer: (a) Two species with identical niches cannot coexist indefinitely</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">38.</span>Carrying capacity of a habitat is defined as the:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q38"> (a) Maximum number of species an ecosystem can support</li>
+            <li><input type="radio" name="q38"> (b) Maximum population size of a species that the environment can sustain over time</li>
+            <li><input type="radio" name="q38"> (c) Minimum population size needed to avoid extinction</li>
+            <li><input type="radio" name="q38"> (d) Number of trophic levels present in a food web</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Maximum population size of a species that the environment can sustain over time</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">39.</span>Primary succession on bare rock typically begins with the colonisation by:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q39"> (a) Large trees</li>
+            <li><input type="radio" name="q39"> (b) Shrubs</li>
+            <li><input type="radio" name="q39"> (c) Lichens and mosses</li>
+            <li><input type="radio" name="q39"> (d) Grasses</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Lichens and mosses</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">40.</span>Which of the following is a greenhouse gas released mainly from paddy fields and cattle?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q40"> (a) Methane</li>
+            <li><input type="radio" name="q40"> (b) Ozone</li>
+            <li><input type="radio" name="q40"> (c) Nitrous oxide</li>
+            <li><input type="radio" name="q40"> (d) Sulphur dioxide</li>
+          </ul>
+          <div class="answer" data-correct="a">Correct answer: (a) Methane</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">41.</span>Which organ in humans is the main site for detoxification of xenobiotics and drugs?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q41"> (a) Kidney</li>
+            <li><input type="radio" name="q41"> (b) Liver</li>
+            <li><input type="radio" name="q41"> (c) Lungs</li>
+            <li><input type="radio" name="q41"> (d) Spleen</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Liver</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">42.</span>Which blood component is directly responsible for initiating blood clotting after injury?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q42"> (a) Red blood cells</li>
+            <li><input type="radio" name="q42"> (b) White blood cells</li>
+            <li><input type="radio" name="q42"> (c) Platelets</li>
+            <li><input type="radio" name="q42"> (d) Plasma proteins only</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Platelets</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">43.</span>Which of the following statements about the human small intestine is correct?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q43"> (a) It is the primary site of water absorption only</li>
+            <li><input type="radio" name="q43"> (b) It secretes bile required for fat digestion</li>
+            <li><input type="radio" name="q43"> (c) It is the major site for both digestion and absorption of nutrients</li>
+            <li><input type="radio" name="q43"> (d) It produces hydrochloric acid</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) It is the major site for both digestion and absorption of nutrients</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">44.</span>Which of the following best describes ecological succession?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q44"> (a) Seasonal changes within a community</li>
+            <li><input type="radio" name="q44"> (b) Gradual and predictable change in species composition in an area over time</li>
+            <li><input type="radio" name="q44"> (c) Random fluctuation in population size</li>
+            <li><input type="radio" name="q44"> (d) Migration of species between habitats</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Gradual and predictable change in species composition in an area over time</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">45.</span>Which sexually transmitted infection is caused by a bacterium?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q45"> (a) AIDS</li>
+            <li><input type="radio" name="q45"> (b) Genital herpes</li>
+            <li><input type="radio" name="q45"> (c) Syphilis</li>
+            <li><input type="radio" name="q45"> (d) Genital warts</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Syphilis</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">46.</span>In human females, implantation of the embryo normally occurs in the:</h3>
+          <ul class="options">
+            <li><input type="radio" name="q46"> (a) Ovary</li>
+            <li><input type="radio" name="q46"> (b) Cervix</li>
+            <li><input type="radio" name="q46"> (c) Uterine endometrium</li>
+            <li><input type="radio" name="q46"> (d) Vagina</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Uterine endometrium</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">47.</span>Which of the following statements about biodiversity hotspots is TRUE?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q47"> (a) They have low species richness but low threat levels</li>
+            <li><input type="radio" name="q47"> (b) They are regions of high endemism and high habitat loss</li>
+            <li><input type="radio" name="q47"> (c) They occur only in temperate regions</li>
+            <li><input type="radio" name="q47"> (d) They exclude all human activities</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) They are regions of high endemism and high habitat loss</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">48.</span>Which of the following is an example of in-situ conservation?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q48"> (a) Botanical garden</li>
+            <li><input type="radio" name="q48"> (b) Zoological park</li>
+            <li><input type="radio" name="q48"> (c) Sacred groves</li>
+            <li><input type="radio" name="q48"> (d) Seed banks</li>
+          </ul>
+          <div class="answer" data-correct="c">Correct answer: (c) Sacred groves</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">49.</span>Which molecular technique is commonly used for DNA fingerprinting in forensic investigations?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q49"> (a) Northern blotting</li>
+            <li><input type="radio" name="q49"> (b) Southern blotting using VNTR analysis</li>
+            <li><input type="radio" name="q49"> (c) Western blotting</li>
+            <li><input type="radio" name="q49"> (d) ELISA</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Southern blotting using VNTR analysis</div>
+        </div>
+
+        <div class="question">
+          <h3><span class="question-number">50.</span>Which of the following best explains why energy transfer between trophic levels is inefficient?</h3>
+          <ul class="options">
+            <li><input type="radio" name="q50"> (a) Energy is created at each trophic level</li>
+            <li><input type="radio" name="q50"> (b) Most energy is lost as heat and in metabolic activities</li>
+            <li><input type="radio" name="q50"> (c) Producers store unlimited energy</li>
+            <li><input type="radio" name="q50"> (d) Energy can be recycled completely</li>
+          </ul>
+          <div class="answer" data-correct="b">Correct answer: (b) Most energy is lost as heat and in metabolic activities</div>
+        </div>
+
+        <!-- Questions end -->
+      </div>
+
+      <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #047857; text-align: center;">
+        Tip: Try attempting all questions before revealing the answers to get the most benefit from this practice quiz.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggleAnswers');
+      const resetBtn = document.getElementById('resetQuiz');
+      const answers = document.querySelectorAll('.answer');
+
+      let visible = false;
+
+      function setAnswersVisibility(show) {
+        answers.forEach(ans => {
+          if (show) {
+            ans.classList.add('visible');
+          } else {
+            ans.classList.remove('visible');
+          }
+        });
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        visible = !visible;
+        setAnswersVisibility(visible);
+        toggleBtn.textContent = visible ? 'Hide Answers' : 'Show Answers';
+      });
+
+      resetBtn.addEventListener('click', () => {
+        const radios = document.querySelectorAll('input[type="radio"]');
+        radios.forEach(r => (r.checked = false));
+        const feedbacks = document.querySelectorAll('.feedback');
+        feedbacks.forEach(fb => {
+          fb.classList.remove('correct', 'incorrect');
+          fb.style.display = 'none';
+          fb.textContent = '';
+        });
+        // Do not change answer visibility state when clearing selections
+      });
+
+      // Per-question immediate feedback
+      const questionBlocks = document.querySelectorAll('.question');
+      questionBlocks.forEach(block => {
+        const answerDiv = block.querySelector('.answer');
+        if (!answerDiv) return;
+        const correctLetter = (answerDiv.getAttribute('data-correct') || '').trim().toLowerCase();
+        const options = block.querySelectorAll('.options li');
+
+        // Create feedback node
+        let feedback = block.querySelector('.feedback');
+        if (!feedback) {
+          feedback = document.createElement('div');
+          feedback.className = 'feedback';
+          answerDiv.insertAdjacentElement('beforebegin', feedback);
+        }
+
+        options.forEach((li, index) => {
+          const input = li.querySelector('input[type="radio"]');
+          if (!input) return;
+          const optionLetter = String.fromCharCode('a'.charCodeAt(0) + index); // a, b, c, d
+
+          input.addEventListener('change', () => {
+            if (!input.checked) return;
+
+            // Reset previous state
+            feedback.classList.remove('correct', 'incorrect');
+
+            const correctText = answerDiv.textContent.replace(/^Correct answer:\s*/i, '').trim();
+
+            if (optionLetter === correctLetter) {
+              feedback.textContent = 'Correct! ' + correctText;
+              feedback.classList.add('correct');
+            } else {
+              feedback.textContent = 'Incorrect. ' + correctText;
+              feedback.classList.add('incorrect');
+            }
+          });
+        });
+      });
+
+      // Accessible keyboard support for buttons (in case default is overridden by some user agent)
+      [toggleBtn, resetBtn].forEach(btn => {
+        btn.setAttribute('tabindex', '0');
+      });
+    })();
+  </script>
+</body>
+</html>
